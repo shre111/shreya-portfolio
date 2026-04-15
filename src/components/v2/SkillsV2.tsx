@@ -13,18 +13,18 @@ function SkillBar({ skill, color }: { skill: number; color: string }) {
   return (
     <div style={{ marginTop: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-        <span style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600 }}>Proficiency</span>
+        <span style={{ fontSize: '0.78rem', color: '#cbd5f5', fontWeight: 600 }}>Proficiency</span>
         <span style={{ fontSize: '0.78rem', color, fontWeight: 700 }}>{skill}%</span>
       </div>
-      <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.06)' }}>
+      <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)' }}>
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${skill}%` }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
           style={{
             height: '100%', borderRadius: 999,
-            background: `linear-gradient(90deg, ${color}88, ${color})`,
-            boxShadow: `0 0 10px ${color}66`,
+            background: `linear-gradient(90deg, ${color}aa, ${color})`,
+            boxShadow: `0 0 12px ${color}55`,
           }}
         />
       </div>
@@ -32,7 +32,7 @@ function SkillBar({ skill, color }: { skill: number; color: string }) {
   );
 }
 
-/* ─── Planet detail panel that slides in from the right ─── */
+/* ─── Planet detail panel ─── */
 function DetailPanel({
   planet,
   onClose,
@@ -47,7 +47,7 @@ function DetailPanel({
           key={planet.name}
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{   opacity: 0, x: 40 }}
+          exit={{ opacity: 0, x: 40 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
           style={{
             position: 'absolute',
@@ -55,16 +55,15 @@ function DetailPanel({
             right: 'clamp(1rem,4vw,2.5rem)',
             transform: 'translateY(-50%)',
             width: 'min(300px, 85vw)',
-            background: 'rgba(3,2,10,0.85)',
+            background: 'rgba(10,8,25,0.75)',
             backdropFilter: 'blur(20px)',
-            border: `1px solid ${planet.color}33`,
+            border: `1px solid ${planet.color}22`,
             borderRadius: 16,
             padding: '1.5rem',
             zIndex: 20,
             pointerEvents: 'auto',
           }}
         >
-          {/* Close */}
           <button
             onClick={onClose}
             style={{
@@ -78,7 +77,6 @@ function DetailPanel({
             ✕
           </button>
 
-          {/* Planet colour dot + name */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '1rem' }}>
             <div style={{
               width: 14, height: 14, borderRadius: '50%',
@@ -87,7 +85,7 @@ function DetailPanel({
               flexShrink: 0,
             }} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#f1f5f9', letterSpacing: '-0.02em' }}>
+              <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#f8fafc', letterSpacing: '-0.02em' }}>
                 {planet.name}
               </div>
               <div style={{ fontSize: '0.75rem', color: planet.color, fontWeight: 600, marginTop: 1 }}>
@@ -96,19 +94,16 @@ function DetailPanel({
             </div>
           </div>
 
-          {/* Skill bar */}
           <SkillBar skill={planet.skill} color={planet.color} />
 
-          {/* Description */}
           <p style={{
-            fontSize: '0.875rem', color: '#94a3b8', lineHeight: 1.7,
+            fontSize: '0.875rem', color: '#cbd5f5', lineHeight: 1.7,
             marginTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.06)',
             paddingTop: '1rem',
           }}>
             {planet.description}
           </p>
 
-          {/* Orbit info */}
           <div style={{
             marginTop: '1rem', display: 'flex', gap: 8, flexWrap: 'wrap',
           }}>
@@ -118,17 +113,17 @@ function DetailPanel({
             ].map(({ label, value }) => (
               <div key={label} style={{
                 flex: 1, padding: '6px 10px',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.07)',
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid rgba(255,255,255,0.08)',
                 borderRadius: 8, textAlign: 'center',
               }}>
-                <div style={{ fontSize: '0.68rem', color: '#475569', fontWeight: 600 }}>{label}</div>
+                <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>{label}</div>
                 <div style={{ fontSize: '0.88rem', color: '#e2e8f0', fontWeight: 700, marginTop: 2 }}>{value}</div>
               </div>
             ))}
           </div>
 
-          <p style={{ fontSize: '0.7rem', color: '#334155', marginTop: '1rem', textAlign: 'center' }}>
+          <p style={{ fontSize: '0.7rem', color: '#475569', marginTop: '1rem', textAlign: 'center' }}>
             Click the planet again to deselect
           </p>
         </motion.div>
@@ -137,7 +132,7 @@ function DetailPanel({
   );
 }
 
-/* ─── Planet legend row (bottom) ─── */
+/* ─── Planet legend ─── */
 function PlanetLegend({
   selected,
   onSelect,
@@ -160,9 +155,9 @@ function PlanetLegend({
         flexWrap: 'wrap',
         justifyContent: 'center',
         padding: '0.6rem 1rem',
-        background: 'rgba(3,2,10,0.7)',
+        background: 'rgba(10,8,25,0.65)',
         backdropFilter: 'blur(12px)',
-        border: '1px solid rgba(255,255,255,0.06)',
+        border: '1px solid rgba(255,255,255,0.08)',
         borderRadius: 999,
         zIndex: 20,
         pointerEvents: 'auto',
@@ -179,10 +174,10 @@ function PlanetLegend({
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '4px 12px', borderRadius: 999, border: 'none', cursor: 'none',
             background: selected?.name === p.name
-              ? `${p.color}22`
-              : 'rgba(255,255,255,0.04)',
+              ? `${p.color}33`
+              : 'rgba(255,255,255,0.06)',
             outline: selected?.name === p.name
-              ? `1px solid ${p.color}66`
+              ? `1px solid ${p.color}88`
               : '1px solid transparent',
             transition: 'background 0.2s, outline 0.2s',
           }}
@@ -214,10 +209,9 @@ export default function SkillsV2() {
         width: '100%',
         height: '100vh',
         overflow: 'hidden',
-        background: '#03020a',
+        background: '#05030d',
       }}
     >
-      {/* ── Section title (top-left) ── */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -233,36 +227,43 @@ export default function SkillsV2() {
       >
         <div style={{
           fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em',
-          color: '#7c3aed', marginBottom: 6,
-          background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.25)',
-          padding: '3px 12px', borderRadius: 999, display: 'inline-block',
+          color: '#a78bfa',
+          marginBottom: 6,
+          background: 'rgba(167,139,250,0.12)',
+          border: '1px solid rgba(167,139,250,0.3)',
+          padding: '3px 12px',
+          borderRadius: 999,
+          display: 'inline-block',
         }}>
           SKILLS
         </div>
+
         <h2 style={{
-          fontSize: 'clamp(1.6rem,4vw,2.5rem)', fontWeight: 800,
-          color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.1,
+          fontSize: 'clamp(1.6rem,4vw,2.5rem)',
+          fontWeight: 800,
+          color: '#f8fafc',
+          letterSpacing: '-0.03em',
+          lineHeight: 1.1,
           margin: 0,
         }}>
           My Solar<br />
           <span style={{
-            background: 'linear-gradient(135deg,#7c3aed,#06b6d4)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            background: 'linear-gradient(135deg,#a78bfa,#22d3ee,#60a5fa)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
           }}>
             System
           </span>
         </h2>
-        <p style={{ fontSize: '0.78rem', color: '#475569', marginTop: 6, fontWeight: 500 }}>
+
+        <p style={{ fontSize: '0.78rem', color: '#64748b', marginTop: 6, fontWeight: 500 }}>
           Click planet to explore · Drag to orbit
         </p>
       </motion.div>
 
-      {/* ── 3-D Canvas ──
-            Wheel events are NOT intercepted (enableZoom=false) so the
-            page scrolls naturally when the user rolls over this section. */}
       <div
         style={{ position: 'absolute', inset: 0 }}
-        /* Forward wheel to window so the page can scroll */
         onWheel={(e) => window.scrollBy({ top: e.deltaY, behavior: 'auto' })}
       >
         <Canvas
@@ -271,7 +272,7 @@ export default function SkillsV2() {
           style={{ width: '100%', height: '100%', cursor: 'none' }}
           dpr={[1, 1.5]}
         >
-          <color attach="background" args={['#03020a']} />
+          <color attach="background" args={['#05030d']} />
 
           <SolarSystem
             onPlanetSelect={setSelected}
@@ -279,13 +280,13 @@ export default function SkillsV2() {
           />
 
           <OrbitControls
-            enableZoom={false}       /* disable so wheel scrolls the page */
+            enableZoom={false}
             enablePan={false}
             autoRotate
             autoRotateSpeed={0.22}
             maxPolarAngle={Math.PI / 2.1}
             minPolarAngle={Math.PI / 5}
-            dampingFactor={0.14}     /* higher = more responsive, less floaty */
+            dampingFactor={0.14}
             enableDamping
           />
 
@@ -300,7 +301,6 @@ export default function SkillsV2() {
         </Canvas>
       </div>
 
-      {/* ── 2-D overlays (pointer-events: none by default) ── */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
         <DetailPanel planet={selected} onClose={() => setSelected(null)} />
         <PlanetLegend selected={selected} onSelect={setSelected} />
