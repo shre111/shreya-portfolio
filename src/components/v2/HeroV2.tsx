@@ -24,21 +24,21 @@ function StatPill({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: '0.7rem 1.3rem',
-        background: 'rgba(255,255,255,0.02)',
-        border: '1px solid rgba(99,102,241,0.2)',
+        padding: '0.65rem 1.2rem',
+        background: 'rgba(255,255,255,0.025)',
+        border: '1px solid rgba(99,102,241,0.18)',
         borderRadius: 14,
-        backdropFilter: 'blur(12px)',
+        backdropFilter: 'blur(14px)',
         minWidth: 90,
-        boxShadow: 'inset 0 0 20px rgba(99,102,241,0.05)',
+        boxShadow: 'inset 0 0 12px rgba(99,102,241,0.05)',
       }}
     >
       <span
         style={{
-          fontSize: 'clamp(1.1rem,2.5vw,1.4rem)',
+          fontSize: 'clamp(1.1rem,2.5vw,1.35rem)',
           fontWeight: 800,
           background:
-            'linear-gradient(135deg,#6366f1,#22d3ee,#f472b6)',
+            'linear-gradient(135deg,#6366f1,#22d3ee)',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
         }}
@@ -48,7 +48,7 @@ function StatPill({
       <span
         style={{
           fontSize: '0.72rem',
-          color: '#94a3b8',
+          color: '#9aa4b2',
           fontWeight: 500,
           marginTop: 3,
         }}
@@ -68,7 +68,7 @@ export default function HeroV2() {
         height: '100vh',
         overflow: 'hidden',
         background:
-          'radial-gradient(circle at 20% 20%, rgba(99,102,241,0.08), transparent 40%), #020617',
+          'radial-gradient(circle at 25% 25%, rgba(99,102,241,0.06), transparent 40%), radial-gradient(circle at 80% 70%, rgba(34,211,238,0.05), transparent 40%), #020617',
         fontFamily: 'var(--font-geist-sans, system-ui, sans-serif)',
       }}
     >
@@ -133,22 +133,19 @@ export default function HeroV2() {
                   href={`/#${label.toLowerCase()}`}
                   style={{
                     fontSize: '0.85rem',
-                    color: '#94a3b8',
+                    color: '#9aa4b2',
                     textDecoration: 'none',
                     cursor: 'none',
-                    transition: 'all 0.25s ease',
+                    transition: 'color 0.2s ease',
                   }}
-                  onMouseEnter={(e) => {
-                    const el = e.target as HTMLElement;
-                    el.style.color = '#6366f1';
-                    el.style.textShadow =
-                      '0 0 8px rgba(99,102,241,0.6)';
-                  }}
-                  onMouseLeave={(e) => {
-                    const el = e.target as HTMLElement;
-                    el.style.color = '#94a3b8';
-                    el.style.textShadow = 'none';
-                  }}
+                  onMouseEnter={(e) =>
+                    ((e.target as HTMLElement).style.color =
+                      '#c7d2fe')
+                  }
+                  onMouseLeave={(e) =>
+                    ((e.target as HTMLElement).style.color =
+                      '#9aa4b2')
+                  }
                 >
                   {label}
                 </Link>
@@ -160,11 +157,10 @@ export default function HeroV2() {
               style={{
                 fontSize: '0.8rem',
                 color: '#6366f1',
-                border: '1px solid rgba(99,102,241,0.35)',
+                border: '1px solid rgba(99,102,241,0.3)',
                 padding: '5px 14px',
                 borderRadius: 999,
-                background: 'rgba(99,102,241,0.08)',
-                backdropFilter: 'blur(6px)',
+                background: 'rgba(99,102,241,0.07)',
               }}
             >
               ← Classic
@@ -191,19 +187,18 @@ export default function HeroV2() {
             transition={{ delay: 2.4 }}
             style={{ display: 'flex', gap: 10 }}
           >
-            <span style={{ color: '#94a3b8' }}>
+            <span style={{ color: '#9aa4b2' }}>
               AI Full Stack Engineer
             </span>
 
             <span
               style={{
                 color: '#22c55e',
-                background:
-                  'linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05))',
+                background: 'rgba(34,197,94,0.08)',
                 padding: '3px 10px',
                 borderRadius: 999,
                 fontSize: '0.75rem',
-                border: '1px solid rgba(34,197,94,0.25)',
+                border: '1px solid rgba(34,197,94,0.2)',
               }}
             >
               ● Available
@@ -225,11 +220,11 @@ export default function HeroV2() {
                 padding: '10px 22px',
                 borderRadius: 999,
                 background:
-                  'linear-gradient(135deg,#6366f1,#22d3ee)',
+                  'linear-gradient(135deg,#6366f1,#4f46e5)',
                 color: '#fff',
                 fontWeight: 700,
                 boxShadow:
-                  '0 0 20px rgba(99,102,241,0.5), inset 0 0 10px rgba(255,255,255,0.1)',
+                  '0 0 16px rgba(99,102,241,0.35)',
               }}
             >
               View Projects →
@@ -240,10 +235,9 @@ export default function HeroV2() {
               style={{
                 padding: '10px 22px',
                 borderRadius: 999,
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(99,102,241,0.25)',
+                background: 'rgba(255,255,255,0.035)',
+                border: '1px solid rgba(99,102,241,0.2)',
                 color: '#e2e8f0',
-                backdropFilter: 'blur(8px)',
               }}
             >
               Contact
